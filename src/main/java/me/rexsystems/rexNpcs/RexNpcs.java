@@ -7,9 +7,12 @@ import me.rexsystems.rexNpcs.config.Settings;
 import me.rexsystems.rexNpcs.npc.NpcListener;
 import me.rexsystems.rexNpcs.npc.NpcManager;
 import org.bukkit.command.PluginCommand;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class RexNpcs extends JavaPlugin {
+
+    private static final int BSTATS_PLUGIN_ID = 36004;
 
     private ConfigManager configManager;
     private NpcManager npcs;
@@ -38,6 +41,7 @@ public final class RexNpcs extends JavaPlugin {
             pluginCommand.setTabCompleter(command);
         }
 
+        new Metrics(this, BSTATS_PLUGIN_ID);
         getLogger().info("RexNpcs enabled with " + npcs.all().size() + " NPC(s).");
     }
 
