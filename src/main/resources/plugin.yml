@@ -1,0 +1,23 @@
+name: RexNpcs
+version: '${project.version}'
+main: me.rexsystems.rexNpcs.RexNpcs
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Player-like NPCs with skins, holograms and click actions
+website: https://rexsystems.me
+softdepend: [PlaceholderAPI]
+
+commands:
+  rexnpcs:
+    description: Create and edit NPCs
+    aliases: [npc, rnpc]
+    usage: /rexnpcs help
+
+permissions:
+  rexnpcs.admin:
+    description: Create, edit and remove NPCs
+    default: op
+  rexnpcs.reload:
+    description: Reload RexNpcs
+    default: op

@@ -1,0 +1,78 @@
+config-version: 1
+
+settings:
+  # NPCs with look-at-players on turn towards the nearest player in this range (blocks).
+  look-range: 8
+  # How often (ticks) an NPC updates where it looks. 1 is smoothest, 2 is a good balance.
+  look-interval-ticks: 2
+  # Turn back to the saved direction when nobody is in range.
+  reset-rotation: true
+  # Ignore repeat clicks from the same player faster than this (milliseconds).
+  click-debounce-ms: 250
+  # Allow [server] actions. Needs BungeeCord or Velocity (with bungee plugin messages on).
+  proxy-server-switch: true
+  hologram:
+    # Extra height above the NPC's name before the first hologram line.
+    offset: 0.3
+    line-spacing: 0.28
+    background: false
+    shadow: true
+
+messages:
+  prefix: "<gray>[<aqua>NPC</aqua>]</gray> "
+  help-header: "<prefix><white>RexNpcs <gray>commands"
+  help:
+    - "<gray>/npc create <id> [skin] <dark_gray>- <gray>new NPC where you stand"
+    - "<gray>/npc remove <id> <dark_gray>- <gray>delete an NPC"
+    - "<gray>/npc list <dark_gray>| <gray>info <id> <dark_gray>| <gray>tp <id> <dark_gray>| <gray>movehere <id>"
+    - "<gray>/npc name <id> <text|none> <dark_gray>| <gray>description <id> <text|none>"
+    - "<gray>/npc skin <id> <player> [lock] <dark_gray>| <gray>url <url> [slim] <dark_gray>| <gray>texture <value> [signature] <dark_gray>| <gray>none"
+    - "<gray>/npc look <id> <on|off> <dark_gray>| <gray>glow <id> <on|off> <dark_gray>| <gray>pose <id> <pose>"
+    - "<gray>/npc equip <id> <hand|offhand|head|chest|legs|feet> [clear] <dark_gray>- <gray>uses the item in your hand"
+    - "<gray>/npc hologram <id> add <text> <dark_gray>| <gray>set <line> <text> <dark_gray>| <gray>remove <line> <dark_gray>| <gray>clear"
+    - "<gray>/npc action <id> add <left|right|any> <player|console|message|actionbar|server|sound> <value>"
+    - "<gray>/npc action <id> list <dark_gray>| <gray>remove <number> <dark_gray>| <gray>clear"
+    - "<gray>/npc permission <id> <node|none> <dark_gray>| <gray>cooldown <id> <seconds>"
+    - "<gray>/npc reload"
+  no-permission: "<prefix><red>You don't have permission to do that."
+  players-only: "<prefix><red>Only a player can do that."
+  reload: "<prefix><green>RexNpcs reloaded. <gray>{count} NPC(s) loaded."
+  unknown-npc: "<prefix><red>No NPC called <white>{id}<red>."
+  invalid-id: "<prefix><red>Use 1-32 characters: a-z, 0-9, _ or -."
+  already-exists: "<prefix><red>An NPC called <white>{id} <red>already exists."
+  created: "<prefix><green>Created <white>{id}<green>. Right-click actions: <white>/npc action {id} add right ..."
+  removed: "<prefix><gray>Removed <white>{id}<gray>."
+  list-header: "<prefix><white>{count} NPC(s)"
+  list-entry: "<dark_gray>- <white>{id} <gray>{world} {x}, {y}, {z}"
+  list-empty: "<prefix><gray>No NPCs yet. <white>/npc create <id>"
+  info:
+    - "<prefix><white>{id}"
+    - "<gray>Location: <white>{world} {x}, {y}, {z}"
+    - "<gray>Name: <white>{name} <dark_gray>| <gray>Description: <white>{description}"
+    - "<gray>Skin: <white>{skin} <dark_gray>| <gray>Pose: <white>{pose}"
+    - "<gray>Looks at players: <white>{look} <dark_gray>| <gray>Glowing: <white>{glow}"
+    - "<gray>Permission: <white>{permission} <dark_gray>| <gray>Cooldown: <white>{cooldown}s"
+    - "<gray>Hologram lines: <white>{lines} <dark_gray>| <gray>Actions: <white>{actions}"
+  teleported: "<prefix><gray>Teleported to <white>{id}<gray>."
+  world-missing: "<prefix><red>The world of <white>{id} <red>is not loaded."
+  moved: "<prefix><gray>Moved <white>{id} <gray>to you."
+  updated: "<prefix><green>Updated <white>{id}<green>."
+  skin-set: "<prefix><green>Skin of <white>{id} <green>set to <white>{skin}<green>."
+  skin-resolving: "<prefix><gray>Looking up the skin of <white>{player}<gray>..."
+  skin-not-found: "<prefix><red>Could not find a skin for <white>{player}<red>."
+  skin-bad-name: "<prefix><red>That isn't a valid Minecraft name."
+  skin-bad-url: "<prefix><red>Use a textures.minecraft.net skin URL. Sites like MineSkin give you one for any image."
+  skin-bad-texture: "<prefix><red>That texture value isn't valid base64."
+  bad-pose: "<prefix><red>Pose not supported. Try: <white>{poses}"
+  bad-slot: "<prefix><red>Slot must be hand, offhand, head, chest, legs or feet."
+  bad-number: "<prefix><red><white>{value} <red>isn't a valid number."
+  bad-line: "<prefix><red>Line <white>{value} <red>doesn't exist."
+  bad-action: "<prefix><red>Use: <white>/npc action <id> add <left|right|any> <type> <value>"
+  equip-empty: "<prefix><red>Hold the item you want to give the NPC."
+  action-added: "<prefix><green>Action #{number} added to <white>{id}<green>."
+  action-list-header: "<prefix><white>{id} <gray>actions:"
+  action-list-entry: "<dark_gray>#{number} <gray>{action}"
+  action-list-empty: "<prefix><gray><white>{id} <gray>has no actions."
+  no-access: "<prefix><red>You can't use this NPC."
+  cooldown: "<prefix><gray>Wait <white>{seconds}s <gray>before using this NPC again."
+  usage: "<prefix><gray>Use: <white>{usage}"
