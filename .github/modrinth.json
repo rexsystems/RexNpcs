@@ -1,0 +1,10 @@
+{
+  "title": "RexNpcs",
+  "slug": "rexnpcs",
+  "summary": "Player-like NPCs for Paper, Purpur and Folia. Any skin, head tracking, name and hologram lines, and commands, messages or server switch on click.",
+  "categories": [
+    "decoration",
+    "utility"
+  ],
+  "min_game_version": "1.21.9"
+}
