@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/icon.png" alt="RexNpcs logo" width="128">
+</p>
+
 # RexNpcs
 
 Player-like NPCs for Paper, Purpur, and Folia. Each NPC wears any skin, can turn its head towards nearby players, shows a name and hologram lines above it, and runs commands, messages, sounds, or a server switch when clicked.
